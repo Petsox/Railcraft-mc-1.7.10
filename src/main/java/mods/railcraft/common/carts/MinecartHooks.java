@@ -382,7 +382,8 @@ public final class MinecartHooks implements IMinecartCollisionHandler {
             return;
         }
         if (cart.canBeRidden()) {
-            if (cart.riddenByEntity != null && player.ridingEntity != cart) {
+            // Fox-Traincraft cars seat further passengers beside the one riding the cart.
+            if (cart.riddenByEntity != null && player.ridingEntity != cart && !FoxTCSeats.hasFreeSeat(cart)) {
                 event.setCanceled(true);
                 return;
             }
